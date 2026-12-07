@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"A5Ak Ali SEO","description":"استشارات تحسين محركات البحث للمواقع العربية","areaServed":"العالم العربي","priceRange":"استشارة أولى مجانية"}
   </script>
@@ -97,7 +97,7 @@
 
     <section class="section" id="tool">
       <h2 class="section-title">مستشار SEO المجاني: خطوتك الأولى</h2>
-      <p class="section-sub">قبل أن تدفع لأي خدمة، جرّب أن تسأل. أداة محادثة عربية تجيب عن أسئلة SEO الشائعة وتقترح خطوات أولية، مجاناً وبلا تسجيل.</p>
+      <p class="section-sub">أداة محادثة عربية خاصة تجيب عن أسئلة SEO الشائعة وتقترح خطوات أولية.</p>
 
       <div class="tool-grid">
         <section class="panel chat-panel">
@@ -126,7 +126,17 @@
             <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال</span></button>
           </form>
           <div class="form-meta"><span>Enter للإرسال · Shift+Enter سطر جديد</span><span class="counter" id="char-count" aria-live="off">0/800</span></div>
-          <p class="hint"><i class="ti ti-shield-check"></i> كيف تعمل الأداة: الردود يولّدها نموذج ذكاء اصطناعي (Gemma عبر Cloudflare). قد تكون مفيدة وقد تخطئ، فلا تعتمد عليها كقرار نهائي. سجل المحادثة مشترك ومحفوظ على الخادم، ويرد عليه المدير بشرياً بين الحين والآخر.</p>
+          <p class="hint"><i class="ti ti-shield-check"></i> كيف تعمل الأداة: الردود يولّدها نموذج ذكاء اصطناعي (Gemma عبر Cloudflare). قد تكون مفيدة وقد تخطئ، فلا تعتمد عليها كقرار نهائي. سجل المحادثة محفوظ على الخادم ومقيد الوصول إليه، ويرد عليه المدير بشرياً بين الحين والآخر.</p>
+          <div class="gate" id="gate" hidden>
+            <div class="gate-card">
+              <span class="gate-icon"><i class="ti ti-lock"></i></span>
+              <h3>منطقة خاصة</h3>
+              <p>هذه الأداة محصورة بالمدير وفريقه. أدخل كلمة السر للمتابعة. الاتصال مشفر (HTTPS) وكلمة السر تُتحقق على الخادم، ولا تُحفظ إلا في متصفحك.</p>
+              <input type="password" id="gate-input" placeholder="كلمة السر" autocomplete="off" aria-label="كلمة السر">
+              <button type="button" class="btn btn-primary" id="gate-btn"><i class="ti ti-lock-open"></i> <span>دخول</span></button>
+              <p class="gate-err" id="gate-err" hidden>كلمة السر غير صحيحة، حاول مرة أخرى.</p>
+            </div>
+          </div>
         </section>
 
         <aside class="tool-side">
@@ -182,8 +192,8 @@
             <div class="panel-head">
               <h2><i class="ti ti-database"></i> الخصوصية والحفظ</h2>
             </div>
-            <p class="lead">نص رسالتك يُرسل إلى Cloudflare لتوليد الرد، وسجل المحادثة محفوظ ومشترك بين زوار هذه الصفحة. لا تكتب كلمات مرور أو بيانات حساسة.</p>
-            <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: السجل محفوظ على الخادم ومشترك.</p>
+            <p class="lead">نص رسالتك يُرسل إلى Cloudflare لتوليد الرد، وسجل المحادثة محفوظ على الخادم ومقيد الوصول إليه بالمدير وفريقه. لا تكتب كلمات مرور أو بيانات حساسة.</p>
+            <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: الأداة خاصة ومحمية بكلمة سر.</p>
             <p class="hint" id="github-badge"><i class="ti ti-brand-github"></i> النسخة المفتوحة من الكود على GitHub قيد التجهيز.</p>
           </section>
         </aside>
@@ -212,6 +222,6 @@
 
   <footer>A5Ak Ali SEO · استشارات SEO للمواقع العربية · الدردشة بواسطة Gemma على Cloudflare Workers AI<br>الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي أخطاء، راجعها قبل الاعتماد عليها. لا نضمن تصدّراً أو ترتيباً محدداً في نتائج البحث.</footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

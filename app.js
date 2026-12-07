@@ -30,6 +30,10 @@
 // 2) Chat — real answers from Gemma via Cloudflare Workers AI
 (function () {
   var ENDPOINT = 'https://a5ak-chat.pages.dev/';
+  // Access gate: the password is verified server-side on every request; the key here only unlocks this browser.
+  var GATE = { key: '' };
+  try { GATE.key = localStorage.getItem('a5ak_gate') || ''; } catch (e) {}
+  function apiHeaders(base) { var h = base || {}; if (GATE.key) h['X-Access-Key'] = GATE.key; return h; }
   var form = document.getElementById('task-form');
   var input = document.getElementById('task-input');
   var chat = document.getElementById('chat');
@@ -39,6 +43,34 @@
   var quick = document.getElementById('quick');
   var newBtn = document.getElementById('new-chat');
   var welcome = chat.innerHTML;
+  var gate = document.getElementById('gate');
+  var gateInput = document.getElementById('gate-input');
+  var gateBtn = document.getElementById('gate-btn');
+  var gateErr = document.getElementById('gate-err');
+  function setLocked(on) { if (gate) gate.hidden = !on; }
+  function forceRelock() {
+    GATE.key = '';
+    try { localStorage.removeItem('a5ak_gate'); } catch (e) {}
+    setLocked(true);
+  }
+  function tryUnlock() {
+    if (!gateInput) return;
+    var k = gateInput.value.trim();
+    if (!k) return;
+    gateErr.hidden = true;
+    gateBtn.disabled = true;
+    fetch(ENDPOINT + 'history?limit=1', { headers: { 'X-Access-Key': k } }).then(function (r) {
+      gateBtn.disabled = false;
+      if (!r.ok) { gateErr.hidden = false; return; }
+      GATE.key = k;
+      try { localStorage.setItem('a5ak_gate', k); } catch (e) {}
+      setLocked(false);
+      loadHistory();
+    }).catch(function () { gateBtn.disabled = false; gateErr.hidden = false; });
+  }
+  if (gateBtn) gateBtn.addEventListener('click', tryUnlock);
+  if (gateInput) gateInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); } });
+  setLocked(!GATE.key);
   var history = [];
   var busy = false;
   var role = '';
@@ -214,7 +246,8 @@
 
   // Load shared server-side history (survives refresh and devices)
   function loadHistory() {
-    return fetch(ENDPOINT + 'history?limit=50').then(function (r) {
+    return fetch(ENDPOINT + 'history?limit=50', { headers: apiHeaders() }).then(function (r) {
+      if (r.status === 401) { forceRelock(); return null; }
       if (!r.ok) return null;
       return r.json();
     }).then(function (d) {
@@ -308,7 +341,7 @@
     function call(n) {
       return fetch(ENDPOINT + 'team', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: apiHeaders({ 'Content-Type': 'application/json' }),
         body: payload,
         signal: ctl.signal
       }).then(function (r) {
@@ -319,6 +352,7 @@
       });
     }
     call(0).then(function (res) {
+      if (res.d && res.d.error === 'access_required') setLocked(true);
       if (!res.d || !Array.isArray(res.d.stages) || !res.d.stages.length) throw new Error('bad');
       wait.remove();
       renderStages(res.d.stages, function () {
@@ -364,12 +398,13 @@
     function call(n) {
       return fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: apiHeaders({ 'Content-Type': 'application/json' }),
         body: payload,
         signal: ctl.signal
       }).then(function (r) {
         return r.json().then(function (d) { return { ok: r.ok, d: d }; });
       }).then(function (res) {
+        if (res.d && res.d.error === 'access_required') setLocked(true);
         if (!res.ok || !res.d || !res.d.reply) throw new Error('bad');
         return res;
       }).catch(function (e) {
