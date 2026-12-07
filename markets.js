@@ -28,7 +28,7 @@
 
   /* 'ok' | 'unauthorized' | 'error' — a network error is not a wrong password */
   function validateKey(k) {
-    return fetch(ENDPOINT + 'history?limit=1', { headers: { 'X-Access-Key': k } })
+    return fetch(ENDPOINT + 'markets-auth', { headers: { 'X-Access-Key': k } })
       .then(function (r) { return r.status === 401 ? 'unauthorized' : (r.ok ? 'ok' : 'error'); })
       .catch(function () { return 'error'; });
   }
