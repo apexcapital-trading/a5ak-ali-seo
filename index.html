@@ -85,29 +85,52 @@
         <p class="hint"><i class="ti ti-info-circle"></i> بعد الربط، ستُحدَّد الأدوار حسب المهمة باتفاق الوكلاء. حالياً الذي يرد هو نموذج Gemma فقط.</p>
         <p class="hint">مهارات Blender (94 مهارة، رخصة MIT): مسجّلة في المشروع فقط، غير مفعّلة. تحتاج Blender + Blender MCP مربوطَين ويعملان. لا توجد قدرة 3D حالياً.</p>
       </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2><i class="ti ti-route"></i> مسار SEO المقترح</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span>الكلمة المفتاحية: المجال، الجمهور، وكلمات طويلة الذيل</span></li>
+          <li><span class="step-n">2</span><span>نية البحث: معلوماتية، مقارنة، شرائية، أو تنقّل</span></li>
+          <li><span class="step-n">3</span><span>مخطط المقال: H1 وH2 وH3 وأسئلة شائعة</span></li>
+          <li><span class="step-n">4</span><span>المسودة: قسم بقسم بعربية واضحة</span></li>
+          <li><span class="step-n">5</span><span>المراجعة: العنوان، الميتا، اللغة، الروابط</span></li>
+          <li><span class="step-n">6</span><span>النشر: الرابط، الصور والنص البديل</span></li>
+        </ol>
+        <p class="hint"><i class="ti ti-info-circle"></i> خطوات إرشادية تنفّذها بالسؤال في المحادثة. لا تقيس الموقع ولا تعطي أرقام بحث حقيقية.</p>
+      </section>
     </aside>
 
     <section class="panel chat-panel">
       <div class="panel-head">
         <h2><i class="ti ti-messages"></i> المحادثة المشتركة</h2>
-        <span class="tag"><i class="ti ti-sparkles"></i> Gemma · Cloudflare Workers AI</span>
+        <div class="head-actions"><span class="tag"><i class="ti ti-sparkles"></i> Gemma · Cloudflare Workers AI</span><button type="button" class="btn-ghost" id="new-chat"><i class="ti ti-refresh"></i> محادثة جديدة</button></div>
       </div>
       <div class="chat" id="chat" role="log" aria-live="polite">
         <div class="msg bot"><span class="avatar"><i class="ti ti-sparkles"></i></span><div class="bubble"><strong>Gemma</strong><span>مرحباً علي. أنا نموذج Gemma من Google، أعمل عبر Cloudflare Workers AI. اسألني عن SEO أو المحتوى أو الكود. أنا لست DeepSeek ولا ChatGPT.</span></div></div>
       </div>
 
+      <div class="roles" id="roles" role="group" aria-label="وضع العمل">
+        <button type="button" class="role-chip" data-role="analysis" aria-pressed="false"><i class="ti ti-chart-dots-3"></i> تحليل</button>
+        <button type="button" class="role-chip" data-role="content" aria-pressed="false"><i class="ti ti-pencil-star"></i> محتوى</button>
+        <button type="button" class="role-chip" data-role="review" aria-pressed="false"><i class="ti ti-eye-check"></i> مراجعة</button>
+        <button type="button" class="role-chip" data-role="code" aria-pressed="false"><i class="ti ti-code"></i> كود</button>
+      </div>
+      <p class="role-note" id="role-note"><i class="ti ti-info-circle"></i> <span>نموذج ذكاء اصطناعي واحد (Gemma) هو الذي يجيب. الأوضاع أعلاه توجيهية فقط وليست وكلاء منفصلين. الوضع الحالي: عام.</span></p>
+      <div class="quick" id="quick" aria-label="أسئلة سريعة"></div>
       <form class="task-form" id="task-form">
         <div class="input-wrap">
           <i class="ti ti-terminal"></i>
-          <input id="task-input" type="text" placeholder="اكتب سؤالك هنا… مثال: اقترح عناوين SEO لمقال عن التداول" required autocomplete="off">
+          <textarea id="task-input" rows="1" maxlength="800" dir="auto" placeholder="اكتب سؤالك أو مهمتك هنا…" required autocomplete="off" aria-label="سؤالك"></textarea>
         </div>
         <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال</span></button>
       </form>
+      <div class="form-meta"><span>Enter للإرسال · Shift+Enter سطر جديد</span><span class="counter" id="char-count" aria-live="off">0/800</span></div>
       <p class="hint"><i class="ti ti-shield-check"></i> رسالتك تُرسل إلى Cloudflare Workers AI ويرد Gemma. لا تكتب كلمات مرور أو بيانات حساسة. الحد اليومي مجاني ومحدود، وقد يتوقف الرد مؤقتاً عند استهلاكه.</p>
     </section>
   </main>
 
-  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ غير مفعّل بعد · الدردشة بواسطة Gemma على Cloudflare Workers AI</footer>
+  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ غير مفعّل بعد · الدردشة بواسطة Gemma على Cloudflare Workers AI<br>الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي أخطاء، راجعها قبل النشر. لا نضمن تصدّراً أو ترتيباً محدداً في نتائج البحث.</footer>
 
   <script src="app.js"></script>
 </body>
