@@ -42,6 +42,8 @@
   var history = [];
   var busy = false;
   var role = '';
+  var team = false;
+  var teamBtn = document.getElementById('team-mode');
 
   // Role modes: guidance text added to the question only. One model answers.
   var BASE = 'اكتب بالعربية الفصحى الواضحة، بعناوين ونقاط. إن كان المجال أو الجمهور غير محدد فاسأل سؤالاً توضيحياً واحداً. اختصر. ';
@@ -89,6 +91,19 @@
   document.querySelectorAll('.role-chip').forEach(function (b) {
     b.addEventListener('click', function () { setRole(b.getAttribute('data-role')); });
   });
+
+  if (teamBtn) {
+    teamBtn.addEventListener('click', function () {
+      team = !team;
+      teamBtn.setAttribute('aria-pressed', team ? 'true' : 'false');
+      var note = roleNote.querySelector('span');
+      if (team) {
+        note.textContent = 'وضع الفريق: محرك ذكاء اصطناعي واحد (عبر Cloudflare Workers AI) ينفذ ثلاث مراحل متتالية لكل سؤال: التحليل ثم المحتوى ثم المراجعة. المراحل توزيع مهام على نفس المحرك، وليست نماذج أو حسابات مختلفة. كل سؤال فريق = ٣ استدعاءات.';
+      } else {
+        note.textContent = 'نموذج ذكاء اصطناعي واحد (Gemma) هو الذي يجيب. الأوضاع أعلاه توجيهية فقط وليست وكلاء منفصلين. الوضع الحالي: ' + (role ? ROLES[role].name : 'عام') + '.';
+      }
+    });
+  }
 
   function autosize() {
     input.style.height = 'auto';
@@ -202,6 +217,74 @@
   }
   if (newBtn) newBtn.addEventListener('click', reset);
 
+  function renderStages(stages, done) {
+    var i = 0;
+    function next() {
+      if (i >= stages.length) { if (done) done(); return; }
+      var s = stages[i++];
+      var typing = addMsg(s.label, 'ti-users-group', 'يكتب', 'bot');
+      typing.querySelector('.bubble > span').classList.add('typing');
+      setTimeout(function () {
+        var label = s.label + ' · ' + s.model + ' · Cloudflare Workers AI';
+        typing.querySelector('strong').textContent = label;
+        var sp = typing.querySelector('.bubble > span');
+        sp.classList.remove('typing');
+        sp.textContent = s.reply;
+        addCopy(typing, s.reply);
+        history.push({ role: 'assistant', content: s.reply });
+        next();
+      }, 500);
+    }
+    next();
+  }
+
+  function teamSend(task) {
+    history.push({ role: 'user', content: task });
+    busy = true;
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    var wait = addMsg('الفريق', 'ti-users-group', 'الفريق يعمل: التحليل ثم المحتوى ثم المراجعة', 'bot');
+    wait.querySelector('.bubble > span').classList.add('typing');
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 180000);
+    var payload = JSON.stringify({ messages: buildMessages() });
+    function call(n) {
+      return fetch(ENDPOINT + 'team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        signal: ctl.signal
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+      }).catch(function (e) {
+        if (n < 1 && !ctl.signal.aborted) return call(n + 1);
+        throw e;
+      });
+    }
+    call(0).then(function (res) {
+      if (!res.d || !Array.isArray(res.d.stages) || !res.d.stages.length) throw new Error('bad');
+      wait.remove();
+      renderStages(res.d.stages, function () {
+        if (res.d.partial) {
+          var err = addMsg('الفريق', 'ti-alert-triangle', res.d.detail || 'بعض المراحل تعذّرت.', 'bot error');
+          void err;
+        }
+      });
+    }).catch(function () {
+      history.pop();
+      wait.classList.add('error');
+      wait.querySelector('strong').textContent = 'خطأ';
+      var sp = wait.querySelector('.bubble > span');
+      sp.classList.remove('typing');
+      sp.textContent = 'تعذّر تشغيل الفريق الآن (قد يكون الحد المجاني اليومي انتهى أو الخدمة متوقفة). حاول لاحقاً.';
+    }).then(function () {
+      clearTimeout(timer);
+      busy = false;
+      if (btn) btn.disabled = false;
+      chat.scrollTop = chat.scrollHeight;
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
@@ -210,6 +293,7 @@
     addMsg('المدير', 'ti-user', task, 'manager');
     input.value = '';
     autosize();
+    if (team) { teamSend(task); return; }
     history.push({ role: 'user', content: task });
     busy = true;
     var btn = form.querySelector('button[type=submit]');

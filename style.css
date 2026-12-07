@@ -159,3 +159,6 @@ footer i{color:var(--g-dim)}
 .msg.instinct .bubble{background:rgba(150,120,255,.09);border-color:rgba(150,120,255,.35)}
 .msg.instinct .bubble strong{color:#c9b3ff}
 .stamp{display:block;margin-top:5px;font-size:10px;color:rgba(234,255,240,.42);text-align:left}
+
+/* Team mode toggle */
+.team-chip[aria-pressed="true"]{background:rgba(150,120,255,.18);border-color:#9678ff;color:#c9b3ff}
