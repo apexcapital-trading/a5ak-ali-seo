@@ -280,7 +280,7 @@ main{position:relative;z-index:1}
 .nav-install{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(53,224,138,.08);color:var(--g);font:inherit;font-size:13px;cursor:pointer}
 .nav-install:hover{background:rgba(53,224,138,.14)}
 .nav-install[hidden]{display:none}
-.mk-first{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:540px}
+.mk-first{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:540px}
 .mk-first .topbar{position:static;flex:none}
 .mk-first .mk-tape{flex:none}
 .mk-first .mk-chart-panel{flex:1;min-height:0;display:flex;flex-direction:column;margin:12px clamp(10px,2.5vw,24px) 16px}
