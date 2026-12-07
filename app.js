@@ -180,7 +180,7 @@
     var btn = form.querySelector('button[type=submit]');
     if (btn) btn.disabled = true;
     var wait = addMsg('Gemma', 'ti-sparkles', 'يكتب الرد', 'bot');
-    wait.querySelector('span:last-child').classList.add('typing');
+    wait.querySelector('.bubble > span').classList.add('typing');
 
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 70000);
@@ -206,7 +206,7 @@
       history.push({ role: 'assistant', content: res.d.reply });
       var label = 'Gemma · ' + (res.d.provider || 'Cloudflare Workers AI') + (role ? ' · وضع ' + ROLES[role].name : '');
       wait.querySelector('strong').textContent = label;
-      var sp = wait.querySelector('span:last-of-type');
+      var sp = wait.querySelector('.bubble > span');
       sp.classList.remove('typing');
       sp.textContent = res.d.reply;
       addCopy(wait, res.d.reply);
@@ -214,7 +214,7 @@
       history.pop();
       wait.classList.add('error');
       wait.querySelector('strong').textContent = 'خطأ';
-      var sp = wait.querySelector('span:last-of-type');
+      var sp = wait.querySelector('.bubble > span');
       sp.classList.remove('typing');
       sp.textContent = 'تعذّر الاتصال بالخدمة الآن (قد يكون الحد المجاني اليومي انتهى أو الخدمة متوقفة). حاول لاحقاً.';
     }).then(function () {
