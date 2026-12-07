@@ -242,3 +242,33 @@ main{position:relative;z-index:1}
 .gate-card input:focus{border-color:var(--line-strong)}
 .gate-card .btn{width:100%}
 .gate-err{color:#ff8a8a;font-size:13px;margin:10px 0 0}
+
+/* ===== A5Ak Markets (markets.html) ===== */
+.nav-active{color:var(--g)!important;border-bottom:2px solid var(--g);padding-bottom:2px}
+.mk-body{display:flex;flex-direction:column;min-height:100vh}
+.mk-tape{position:relative;z-index:1;border-bottom:1px solid var(--line);background:rgba(5,8,7,.6)}
+.mk-tape .tradingview-widget-container{height:46px}
+.mk-main{position:relative;z-index:1;flex:1;width:100%;max-width:1320px;margin:0 auto;padding:26px clamp(14px,3.5vw,40px) 40px;display:flex;flex-direction:column;gap:22px}
+.mk-hero{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+.mk-hero h1{margin:0 0 8px;font-size:clamp(24px,3.4vw,36px);font-weight:800;line-height:1.35}
+.mk-hero-sub{margin:0;color:var(--muted);max-width:640px;font-size:15px}
+.mk-hero-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mk-hero-badges li{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(53,224,138,.05);color:var(--g-soft);font-size:12.5px;font-weight:500;white-space:nowrap}
+.mk-hero-badges i{color:var(--g)}
+.mk-chart-panel{padding-bottom:14px}
+.mk-chart{height:min(62vh,600px);min-height:420px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.mk-overview{height:560px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.mk-screener{height:520px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.mk-fill{width:100%;height:100%}
+.mk-fill iframe{width:100%!important;height:100%!important}
+.mk-note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:var(--radius);border:1px dashed var(--line-strong);background:rgba(53,224,138,.03)}
+.mk-note i{color:var(--g);font-size:20px;margin-top:2px}
+.mk-note p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+.mk-note strong{color:var(--g-soft)}
+.mk-footer{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:16px clamp(16px,4vw,40px);border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.mk-footer a{color:var(--g-soft);text-decoration:none}
+@media (max-width:720px){
+  .mk-chart{height:440px;min-height:380px}
+  .mk-overview{height:620px}
+  .mk-screener{height:560px}
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A5Ak الأسواق — منصة متابعة الأسواق المالية بالعربية</title>
+  <meta name="description" content="منصة عربية لمتابعة الأسواق المالية لحظياً: رسوم بيانية احترافية، أسعار العملات والذهب والنفط والمؤشرات والكريبتو، وفاحص أسواق. بيانات مقدمة من TradingView.">
+  <meta name="theme-color" content="#0B0F0D">
+  <meta property="og:title" content="A5Ak الأسواق — منصة متابعة الأسواق المالية بالعربية">
+  <meta property="og:description" content="رسوم بيانية احترافية وأسعار لحظية للعملات والذهب والمؤشرات والكريبتو. للمتابعة والتحليل.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="mk-body">
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg></span>
+      <div class="brand-text">
+        <strong>A5Ak الأسواق</strong>
+        <small>منصة متابعة الأسواق المالية · المشروع الثاني</small>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#tool">أداة SEO</a>
+      <a href="markets.html" class="nav-active">الأسواق</a>
+      <a href="index.html#contact" class="nav-cta">تواصل</a>
+    </nav>
+  </header>
+
+  <div class="mk-tape" role="region" aria-label="شريط الأسعار اللحظية">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {
+        "symbols": [
+          {"proName": "FX:EURUSD", "title": "يورو / دولار"},
+          {"proName": "FX:GBPUSD", "title": "جنيه / دولار"},
+          {"proName": "FX:USDJPY", "title": "دولار / ين"},
+          {"proName": "OANDA:XAUUSD", "title": "الذهب"},
+          {"proName": "TVC:USOIL", "title": "النفط الأمريكي"},
+          {"proName": "BITSTAMP:BTCUSD", "title": "بيتكوين"},
+          {"proName": "BITSTAMP:ETHUSD", "title": "إيثيريوم"},
+          {"proName": "SP:SPX", "title": "S&P 500"},
+          {"proName": "NASDAQ:NDX", "title": "ناسداك 100"}
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": true,
+        "displayMode": "adaptive",
+        "colorTheme": "dark",
+        "locale": "ar"
+      }
+      </script>
+    </div>
+  </div>
+
+  <main class="mk-main">
+    <section class="mk-hero">
+      <div>
+        <h1>الأسواق العالمية، لحظة بلحظة، بالعربية.</h1>
+        <p class="mk-hero-sub">رسوم بيانية احترافية وأسعار حية للعملات والذهب والنفط والمؤشرات والعملات الرقمية. افتح الرسم، بدّل الأداة، وحلّل مباشرة من المتصفح.</p>
+      </div>
+      <ul class="mk-hero-badges">
+        <li><i class="ti ti-bolt"></i> أسعار لحظية</li>
+        <li><i class="ti ti-chart-candle"></i> رسم احترافي كامل</li>
+        <li><i class="ti ti-lock-open"></i> مجاني وبلا تسجيل</li>
+        <li><i class="ti ti-device-mobile"></i> يعمل على الجوال</li>
+      </ul>
+    </section>
+
+    <section class="panel mk-chart-panel" aria-label="الرسم البياني الرئيسي">
+      <div class="panel-head">
+        <h2><i class="ti ti-chart-candle"></i> الرسم البياني الاحترافي</h2>
+        <span class="tag">غيّر الأداة والفترة والمؤشرات من داخل الرسم</span>
+      </div>
+      <div class="mk-chart">
+        <div class="tradingview-widget-container mk-fill">
+          <div class="tradingview-widget-container__widget mk-fill"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {
+            "autosize": true,
+            "symbol": "FX:EURUSD",
+            "interval": "60",
+            "timezone": "Asia/Damascus",
+            "theme": "dark",
+            "style": "1",
+            "locale": "ar",
+            "backgroundColor": "rgba(5, 8, 7, 1)",
+            "gridColor": "rgba(53, 224, 138, 0.06)",
+            "withdateranges": true,
+            "hide_side_toolbar": false,
+            "allow_symbol_change": true,
+            "details": true,
+            "calendar": true,
+            "support_host": "https://www.tradingview.com"
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="نظرة عامة على الأسواق">
+      <div class="panel-head">
+        <h2><i class="ti ti-layout-grid"></i> نظرة عامة على الأسواق</h2>
+        <span class="tag">مؤشرات · عملات · كريبتو · سلع</span>
+      </div>
+      <div class="mk-overview">
+        <div class="tradingview-widget-container mk-fill">
+          <div class="tradingview-widget-container__widget mk-fill"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+          {
+            "colorTheme": "dark",
+            "dateRange": "1D",
+            "showChart": true,
+            "locale": "ar",
+            "largeChartUrl": "",
+            "isTransparent": true,
+            "showSymbolLogo": true,
+            "showFloatingTooltip": false,
+            "width": "100%",
+            "height": "100%",
+            "plotLineColorGrowing": "rgba(53, 224, 138, 1)",
+            "plotLineColorFalling": "rgba(240, 90, 90, 1)",
+            "gridLineColor": "rgba(53, 224, 138, 0.06)",
+            "scaleFontColor": "rgba(151, 179, 163, 1)",
+            "belowLineFillColorGrowing": "rgba(53, 224, 138, 0.12)",
+            "belowLineFillColorFalling": "rgba(240, 90, 90, 0.12)",
+            "symbolActiveColor": "rgba(53, 224, 138, 0.12)",
+            "tabs": [
+              {
+                "title": "مؤشرات عالمية",
+                "symbols": [
+                  {"s": "SP:SPX", "d": "S&P 500"},
+                  {"s": "NASDAQ:NDX", "d": "ناسداك 100"},
+                  {"s": "TVC:DJI", "d": "داو جونز"},
+                  {"s": "FOREXCOM:UK100", "d": "فوتسي 100"},
+                  {"s": "FOREXCOM:DEU40", "d": "داكس 40"}
+                ]
+              },
+              {
+                "title": "عملات",
+                "symbols": [
+                  {"s": "FX:EURUSD", "d": "يورو / دولار"},
+                  {"s": "FX:GBPUSD", "d": "جنيه / دولار"},
+                  {"s": "FX:USDJPY", "d": "دولار / ين"},
+                  {"s": "FX:AUDUSD", "d": "دولار أسترالي / دولار"},
+                  {"s": "FX:USDCAD", "d": "دولار / دولار كندي"},
+                  {"s": "FX:USDCHF", "d": "دولار / فرنك"}
+                ]
+              },
+              {
+                "title": "كريبتو",
+                "symbols": [
+                  {"s": "BITSTAMP:BTCUSD", "d": "بيتكوين"},
+                  {"s": "BITSTAMP:ETHUSD", "d": "إيثيريوم"},
+                  {"s": "BINANCE:SOLUSDT", "d": "سولانا"},
+                  {"s": "BINANCE:XRPUSDT", "d": "ريبل"},
+                  {"s": "BINANCE:BNBUSDT", "d": "بينانس كوين"},
+                  {"s": "BINANCE:ADAUSDT", "d": "كاردانو"}
+                ]
+              },
+              {
+                "title": "سلع",
+                "symbols": [
+                  {"s": "OANDA:XAUUSD", "d": "الذهب"},
+                  {"s": "OANDA:XAGUSD", "d": "الفضة"},
+                  {"s": "TVC:USOIL", "d": "النفط الأمريكي"},
+                  {"s": "TVC:UKOIL", "d": "برنت"}
+                ]
+              }
+            ]
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="فاحص سوق العملات">
+      <div class="panel-head">
+        <h2><i class="ti ti-filter-search"></i> فاحص سوق العملات</h2>
+        <span class="tag">رتّب وصفِّ حسب السعر والتغير والتقييم</span>
+      </div>
+      <div class="mk-screener">
+        <div class="tradingview-widget-container mk-fill">
+          <div class="tradingview-widget-container__widget mk-fill"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+          {
+            "width": "100%",
+            "height": "100%",
+            "defaultColumn": "overview",
+            "defaultScreen": "general",
+            "market": "forex",
+            "showToolbar": true,
+            "colorTheme": "dark",
+            "locale": "ar",
+            "isTransparent": true
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-note" aria-label="ملاحظة حول البيانات">
+      <i class="ti ti-info-circle"></i>
+      <p>بيانات السوق والرسوم البيانية مقدمة من <strong>TradingView</strong> عبر أدواتها الرسمية. هذه منصة <strong>متابعة وتحليل فقط</strong>: لا تنفّذ صفقات ولا تدير أموالاً حقيقية، ولا تغني عن استشارة مالية مرخّصة.</p>
+    </section>
+  </main>
+
+  <footer class="mk-footer">
+    <span>A5Ak الأسواق · مشروع من <a href="index.html">A5Ak Ali SEO</a></span>
+    <span>البيانات: TradingView</span>
+  </footer>
+</body>
+</html>
