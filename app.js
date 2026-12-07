@@ -121,6 +121,57 @@
     }
   });
 
+  // Minimal, safe Markdown renderer for assistant answers:
+  // escapes HTML first, then supports **bold**, `code`, ### headings,
+  // - / 1. lists, and paragraph breaks. Nothing else passes through.
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function inlineMd(s) {
+    return s
+      .replace(/`([^`]+)`/g, function (m, c) { return '<code>' + c + '</code>'; })
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  }
+  function renderMd(text) {
+    var lines = String(text || '').split('\n');
+    var html = '';
+    var para = [];
+    var list = null;
+    function flushPara() {
+      if (!para.length) return;
+      html += '<p class="md-p">' + para.map(inlineMd).join('<br>') + '</p>';
+      para = [];
+    }
+    function flushList() {
+      if (!list) return;
+      html += '</' + list + '>';
+      list = null;
+    }
+    function openList(kind) {
+      if (list === kind) return;
+      flushPara(); flushList();
+      list = kind;
+      html += '<' + kind + '>';
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i];
+      var line = esc(raw);
+      var t = raw.trim();
+      if (!t) { flushPara(); flushList(); continue; }
+      var h = t.match(/^#{1,4}\s+(.+)$/);
+      if (h) { flushPara(); flushList(); html += '<span class="md-h">' + inlineMd(esc(h[1])) + '</span>'; continue; }
+      var ul = t.match(/^[-*•]\s+(.+)$/);
+      if (ul) { openList('ul'); html += '<li>' + inlineMd(esc(ul[1])) + '</li>'; continue; }
+      var ol = t.match(/^(\d+)[.)]\s+(.+)$/);
+      if (ol) { openList('ol'); html += '<li>' + inlineMd(esc(ol[2])) + '</li>'; continue; }
+      flushList();
+      para.push(line);
+    }
+    flushPara(); flushList();
+    return html || '<p class="md-p"></p>';
+  }
+
   function addMsg(who, icon, text, cls, iso) {
     var div = document.createElement('div');
     div.className = 'msg ' + cls;
@@ -134,8 +185,13 @@
     var strong = document.createElement('strong');
     strong.textContent = who;
     var span = document.createElement('span');
-    span.style.whiteSpace = 'pre-wrap';
-    span.textContent = text;
+    if (cls.indexOf('bot') === 0) {
+      span.className = 'md';
+      span.innerHTML = renderMd(text);
+    } else {
+      span.style.whiteSpace = 'pre-wrap';
+      span.textContent = text;
+    }
     bubble.appendChild(strong);
     bubble.appendChild(span);
     if (iso) {
@@ -229,7 +285,8 @@
         typing.querySelector('strong').textContent = label;
         var sp = typing.querySelector('.bubble > span');
         sp.classList.remove('typing');
-        sp.textContent = s.reply;
+        sp.classList.add('md');
+        sp.innerHTML = renderMd(s.reply);
         addCopy(typing, s.reply);
         history.push({ role: 'assistant', content: s.reply });
         next();
@@ -327,7 +384,8 @@
       wait.querySelector('strong').textContent = label;
       var sp = wait.querySelector('.bubble > span');
       sp.classList.remove('typing');
-      sp.textContent = res.d.reply;
+      sp.classList.add('md');
+      sp.innerHTML = renderMd(res.d.reply);
       addCopy(wait, res.d.reply);
     }).catch(function () {
       history.pop();
