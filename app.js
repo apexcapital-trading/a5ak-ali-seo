@@ -7,11 +7,14 @@
   var c = document.getElementById('matrix');
   if (!c) return;
   var x = c.getContext('2d');
-  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  var drops = [];
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array(Math.floor(c.width / 16)).fill(0);
+  }
   resize();
   window.addEventListener('resize', resize);
   var chars = '01アイウエオ<>/\\$#@*SEO';
-  var drops = Array(Math.floor(c.width / 16)).fill(0);
   setInterval(function () {
     x.fillStyle = 'rgba(0,0,0,0.08)';
     x.fillRect(0, 0, c.width, c.height);
@@ -36,20 +39,31 @@
   if (!form || !chat) return;
 
   var replies = [
-    ['Muse 1', 'أنا آخذ البرمجة — بناء الصفحة / الكود.'],
-    ['DeepSeek', 'أنا آخذ التحليل — الكلمات والمنافسين.'],
-    ['ChatGPT', 'أنا آخذ المحتوى — العناوين والنص.'],
-    ['Muse 2', 'أنا أراجع الكود والمحتوى قبل النشر.'],
-    ['@instinct', 'وأنا أدير الموقع وأنشر بعد موافقة المدير.']
+    ['Muse 1', 'ti-code', 'أنا آخذ البرمجة: بناء الصفحة / الكود.'],
+    ['DeepSeek', 'ti-chart-dots-3', 'أنا آخذ التحليل: الكلمات والمنافسين.'],
+    ['ChatGPT', 'ti-pencil-star', 'أنا آخذ المحتوى: العناوين والنص.'],
+    ['Muse 2', 'ti-eye-check', 'أنا أراجع الكود والمحتوى قبل النشر.'],
+    ['@instinct', 'ti-brand-telegram', 'وأنا أدير الموقع وأنشر بعد موافقة المدير.']
   ];
 
-  function addMsg(who, text, cls) {
+  function addMsg(who, icon, text, cls) {
     var div = document.createElement('div');
     div.className = 'msg ' + cls;
+    var av = document.createElement('span');
+    av.className = 'avatar';
+    var ic = document.createElement('i');
+    ic.className = 'ti ' + icon;
+    av.appendChild(ic);
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
     var strong = document.createElement('strong');
-    strong.textContent = who + ': ';
-    div.appendChild(strong);
-    div.appendChild(document.createTextNode(text));
+    strong.textContent = who;
+    var span = document.createElement('span');
+    span.textContent = text;
+    bubble.appendChild(strong);
+    bubble.appendChild(span);
+    div.appendChild(av);
+    div.appendChild(bubble);
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
   }
@@ -58,21 +72,19 @@
     e.preventDefault();
     var task = input.value.trim();
     if (!task) return;
-    addMsg('المدير', task, 'manager');
+    addMsg('المدير', 'ti-user', task, 'manager');
     input.value = '';
     approvedMsg.hidden = true;
 
-    // Agents reply one by one (demo, local only)
     replies.forEach(function (r, i) {
-      setTimeout(function () { addMsg(r[0], r[1], 'agent'); }, 600 * (i + 1));
+      setTimeout(function () { addMsg(r[0], r[1], r[2], 'bot'); }, 600 * (i + 1));
     });
 
-    // Show the distribution list after the replies
     setTimeout(function () {
       distList.innerHTML = '';
       replies.forEach(function (r) {
         var li = document.createElement('li');
-        li.textContent = r[0] + ' — ' + r[1];
+        li.textContent = r[0] + ' — ' + r[2];
         distList.appendChild(li);
       });
       dist.hidden = false;
