@@ -3,137 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A5Ak Ali SEO — فريق الوكلاء</title>
-  <meta name="description" content="مساحة عمل مع محادثة حقيقية مدعومة بنموذج Gemma (Google) عبر Cloudflare Workers AI. وكلاء DeepSeek وChatGPT غير مربوطين بعد.">
-  <meta name="theme-color" content="#050807">
+  <title>A5Ak Ali SEO — مستشار SEO مستقل للمواقع العربية</title>
+  <meta name="description" content="استشارات SEO عربية صادقة: تدقيق تقني، SEO محلي، استراتيجية محتوى، وتحسين متاجر إلكترونية. جرّب مستشار SEO المجاني بالعربية، واطلب تدقيقك الأولي مجاناً.">
+  <meta name="theme-color" content="#0B0F0D">
+  <meta property="og:title" content="A5Ak Ali SEO — مستشار SEO مستقل للمواقع العربية">
+  <meta property="og:description" content="تدقيق SEO تقني، SEO محلي، استراتيجية محتوى، وتحسين متاجر. أداة مستشار SEO عربية مجانية.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"A5Ak Ali SEO","description":"استشارات تحسين محركات البحث للمواقع العربية","areaServed":"العالم العربي","priceRange":"استشارة أولى مجانية"}
+  </script>
 </head>
 <body>
-  <canvas id="matrix" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
+  <div class="bg-mesh" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 9.5 2.5 2.5-2.5 2.5"/><path d="M12.5 14.5h4"/></svg></span>
       <div class="brand-text">
         <strong>A5Ak Ali SEO</strong>
-        <small>فريق وكلاء · محادثة واحدة · المدير يوافق بالآخر</small>
+        <small>مستشار SEO مستقل للمواقع العربية</small>
       </div>
     </div>
-    <div class="badges">
-      <span class="badge"><i class="ti ti-lock"></i> HTTPS · مشفّر</span>
-      <span class="badge"><i class="ti ti-eye-off"></i> خاص · Private</span>
-      <span class="badge badge-warn" id="github-badge"><i class="ti ti-brand-github"></i> GitHub: غير مربوط بعد</span>
-    </div>
+    <nav class="topnav" aria-label="التنقل الرئيسي">
+      <a href="#services">الخدمات</a>
+      <a href="#process">منهجيتي</a>
+      <a href="#tool">الأداة المجانية</a>
+      <a href="#about">من أنا</a>
+      <a href="#contact" class="nav-cta">تواصل</a>
+    </nav>
   </header>
 
-  <main class="layout">
-    <aside class="col-side">
-      <section class="panel">
-        <div class="panel-head">
-          <h2><i class="ti ti-user-shield"></i> لوحة المدير</h2>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>موقعك يستحق أن يُرى، لا أن يبقى في الصفحة العاشرة.</h1>
+        <p class="hero-sub">أساعد أصحاب المتاجر والمواقع العربية على الظهور في نتائج جوجل بنهج تقني ومحتوى يبيع. تدقيق أولي مجاني، وتقرير واضح بلا مصطلحات فارغة.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="cta">اطلب تدقيق SEO مجاني</a>
+          <a href="#tool" class="cta-secondary">جرّب مستشار SEO المجاني</a>
         </div>
-        <p class="lead">المحادثة في الأسفل حقيقية: تكتب سؤالك فيرد عليك نموذج Gemma (من Google) المشغّل على Cloudflare Workers AI. ربط الوكلاء الآخرين (DeepSeek وChatGPT وغيرهما) لم يتم بعد.</p>
-        <ol class="steps">
-          <li><span class="step-n">1</span><span>اكتب سؤالك أو مهمتك في الأسفل</span></li>
-          <li><span class="step-n">2</span><span>يرد نموذج Gemma فعلاً، وليس محاكاة</span></li>
-          <li><span class="step-n">3</span><span>الردود نصية فقط ولا تنفّذ أي إجراء</span></li>
-        </ol>
-        <div class="save-box">
-          <div class="save-title"><i class="ti ti-database"></i> الحفظ</div>
-          <p>الحفظ عبر مستودع GitHub خاص Private هو الخطة بعد الربط، وهو غير مفعّل الآن.<br>لا يُحفظ أي شيء من هذه الصفحة. نص رسالتك يُرسل إلى Cloudflare لتوليد الرد.</p>
-          <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: الحفظ غير مفعّل بعد.</p>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2><i class="ti ti-users-group"></i> الوكلاء</h2>
-          <span class="count">5</span>
-        </div>
-        <div class="agents" id="agents-list">
-          <article class="agent" data-agent="muse-1">
-            <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 6.5-5 5.5 5 5.5"/><path d="m16.5 6.5 5 5.5-5 5.5"/><path d="m13.8 4.5-3.6 15"/></svg></span>
-            <div class="agent-info"><h3>Muse 1</h3><p>برمجة</p></div>
-            <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
-          </article>
-          <article class="agent" data-agent="muse-2">
-            <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/><path d="m7.7 10.3 1.9 1.9 3.7-4"/></svg></span>
-            <div class="agent-info"><h3>Muse 2</h3><p>مراجعة</p></div>
-            <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
-          </article>
-          <article class="agent" data-agent="deepseek">
-            <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7 14.5 3.5-4 3 2.5 5-6"/><circle cx="7" cy="14.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="13.5" cy="13" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.5" cy="7" r="1.15" fill="currentColor" stroke="none"/></svg></span>
-            <div class="agent-info"><h3>DeepSeek</h3><p>تحليل</p></div>
-            <span class="status link"><i class="ti ti-plug-connected-x"></i> الحساب جاهز</span>
-          </article>
-          <article class="agent" data-agent="chatgpt">
-            <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.7 15.3 16.6 4.4a2.15 2.15 0 0 1 3 3L8.7 18.3Z"/><path d="m14.6 6.4 3 3"/></svg></span>
-            <div class="agent-info"><h3>ChatGPT</h3><p>محتوى</p></div>
-            <span class="status link"><i class="ti ti-shield-lock"></i> الحساب جاهز</span>
-          </article>
-          <article class="agent" data-agent="instinct">
-            <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4.6" r="1.7"/><circle cx="18.6" cy="16.4" r="1.7"/><circle cx="5.4" cy="16.4" r="1.7"/><path d="M12 6.3v3.1"/><path d="m14.2 13.4 3 2.1"/><path d="m9.8 13.4-3 2.1"/></svg></span>
-            <div class="agent-info"><h3>@instinct</h3><p>إدارة الموقع والنشر بعد موافقة المستخدم</p></div>
-            <span class="status ready"><i class="ti ti-circle-check"></i> نشط</span>
-          </article>
-        </div>
-        <p class="hint"><i class="ti ti-info-circle"></i> بعد الربط، ستُحدَّد الأدوار حسب المهمة باتفاق الوكلاء. حالياً الذي يرد هو نموذج Gemma فقط.</p>
-        <p class="hint">مهارات Blender (94 مهارة، رخصة MIT): مسجّلة في المشروع فقط، غير مفعّلة. تحتاج Blender + Blender MCP مربوطَين ويعملان. لا توجد قدرة 3D حالياً.</p>
-      </section>
-      <section class="panel">
-        <div class="panel-head">
-          <h2><i class="ti ti-route"></i> مسار SEO المقترح</h2>
-        </div>
-        <ol class="steps">
-          <li><span class="step-n">1</span><span>الكلمة المفتاحية: المجال، الجمهور، وكلمات طويلة الذيل</span></li>
-          <li><span class="step-n">2</span><span>نية البحث: معلوماتية، مقارنة، شرائية، أو تنقّل</span></li>
-          <li><span class="step-n">3</span><span>مخطط المقال: H1 وH2 وH3 وأسئلة شائعة</span></li>
-          <li><span class="step-n">4</span><span>المسودة: قسم بقسم بعربية واضحة</span></li>
-          <li><span class="step-n">5</span><span>المراجعة: العنوان، الميتا، اللغة، الروابط</span></li>
-          <li><span class="step-n">6</span><span>النشر: الرابط، الصور والنص البديل</span></li>
-        </ol>
-        <p class="hint"><i class="ti ti-info-circle"></i> خطوات إرشادية تنفّذها بالسؤال في المحادثة. لا تقيس الموقع ولا تعطي أرقام بحث حقيقية.</p>
-      </section>
-    </aside>
-
-    <section class="panel chat-panel">
-      <div class="panel-head">
-        <h2><i class="ti ti-messages"></i> المحادثة المشتركة</h2>
-        <div class="head-actions"><span class="tag"><i class="ti ti-sparkles"></i> Gemma · Cloudflare Workers AI</span><button type="button" class="btn-ghost" id="new-chat"><i class="ti ti-refresh"></i> محادثة جديدة</button></div>
+        <ul class="trust-strip">
+          <li><i class="ti ti-message-check"></i> استشارة أولى مجانية</li>
+          <li><i class="ti ti-file-description"></i> تقرير مكتوب بلا وعود مبالغ فيها</li>
+          <li><i class="ti ti-user"></i> عمل مباشر مع المستشار، بلا وسطاء</li>
+          <li><i class="ti ti-clock-check"></i> التزام بمواعيد التسليم</li>
+        </ul>
       </div>
-      <div class="chat" id="chat" role="log" aria-live="polite">
-        <div class="msg bot"><span class="avatar"><i class="ti ti-sparkles"></i></span><div class="bubble"><strong>Gemma</strong><span>مرحباً علي. أنا نموذج Gemma من Google، أعمل عبر Cloudflare Workers AI. اسألني عن SEO أو المحتوى أو الكود. أنا لست DeepSeek ولا ChatGPT.</span></div></div>
-      </div>
+    </section>
 
-      <div class="roles" id="roles" role="group" aria-label="وضع العمل">
-        <button type="button" class="role-chip" data-role="analysis" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7 14.5 3.5-4 3 2.5 5-6"/><circle cx="7" cy="14.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="13.5" cy="13" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.5" cy="7" r="1.15" fill="currentColor" stroke="none"/></svg> تحليل</button>
-        <button type="button" class="role-chip" data-role="content" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.7 15.3 16.6 4.4a2.15 2.15 0 0 1 3 3L8.7 18.3Z"/><path d="m14.6 6.4 3 3"/></svg> محتوى</button>
-        <button type="button" class="role-chip" data-role="review" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/><path d="m7.7 10.3 1.9 1.9 3.7-4"/></svg> مراجعة</button>
-        <button type="button" class="role-chip" data-role="code" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 6.5-5 5.5 5 5.5"/><path d="m16.5 6.5 5 5.5-5 5.5"/><path d="m13.8 4.5-3.6 15"/></svg> كود</button>
-        <button type="button" class="role-chip team-chip" id="team-mode" aria-pressed="false"><i class="ti ti-users-group"></i> الفريق</button>
+    <section class="section" id="services">
+      <h2 class="section-title">كيف أساعدك؟</h2>
+      <p class="section-sub">أربع خدمات، هدف واحد: ظهور أقوى في نتائج البحث يتحول إلى زوار ومبيعات.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon"><i class="ti ti-zoom-code"></i></span>
+          <h3>تدقيق SEO تقني</h3>
+          <p>فحص موقعك من الداخل: سرعة التحميل، الفهرسة، بنية الروابط، البيانات المنظمة، وأخطاء الزحف. تحصل على تقرير مرتب بالأولوية: ما يجب إصلاحه الآن، وما يمكن تأجيله، ولماذا.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><i class="ti ti-map-pin"></i></span>
+          <h3>SEO محلي</h3>
+          <p>إذا كان عملاؤك يبحثون عنك في مدينتك فهذه الخدمة لك: تجهيز ملفك التجاري على جوجل، ضبط صفحات المدن، وبناء إشارات محلية متسقة تجعل ظهورك في الخرائط أسهل وأقوى.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><i class="ti ti-edit"></i></span>
+          <h3>استراتيجية المحتوى</h3>
+          <p>المحتوى الذي يبيع يبدأ من بحث حقيقي لا من حدس: خريطة كلمات مفتاحية عربية، خطة مقالات شهرية، وهيكل صفحات يخدم نية الباحث ويقنعه بالشراء.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><i class="ti ti-shopping-cart"></i></span>
+          <h3>تحسين المتاجر الإلكترونية</h3>
+          <p>صفحات منتجات ضعيفة تعني مبيعات ضائعة: تحسين صفحات المنتجات والتصنيفات، ضبط البيانات المنظمة، ومعالجة مشكلات الفهرسة الشائعة في المتاجر العربية.</p>
+        </article>
       </div>
-      <p class="role-note" id="role-note"><i class="ti ti-info-circle"></i> <span>نموذج ذكاء اصطناعي واحد (Gemma) هو الذي يجيب. الأوضاع أعلاه توجيهية فقط وليست وكلاء منفصلين. الوضع الحالي: عام.</span></p>
-      <div class="quick" id="quick" aria-label="أسئلة سريعة"></div>
-      <form class="task-form" id="task-form">
-        <div class="input-wrap">
-          <i class="ti ti-terminal"></i>
-          <textarea id="task-input" rows="1" maxlength="800" dir="auto" placeholder="اكتب سؤالك أو مهمتك هنا…" required autocomplete="off" aria-label="سؤالك"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال</span></button>
-      </form>
-      <div class="form-meta"><span>Enter للإرسال · Shift+Enter سطر جديد</span><span class="counter" id="char-count" aria-live="off">0/800</span></div>
-      <p class="hint"><i class="ti ti-shield-check"></i> رسالتك تُرسل إلى Cloudflare Workers AI ويرد Gemma. لا تكتب كلمات مرور أو بيانات حساسة. الحد اليومي مجاني ومحدود، وقد يتوقف الرد مؤقتاً عند استهلاكه.</p>
+    </section>
+
+    <section class="section" id="process">
+      <h2 class="section-title">منهجيتي: خمس مراحل واضحة</h2>
+      <ol class="process-list">
+        <li><span class="step-n">1</span><div><strong>التشخيص.</strong> أفحص موقعك وأدوات القياس لديك وأحدد الفجوات الحقيقية، لا العامة.</div></li>
+        <li><span class="step-n">2</span><div><strong>الخطة.</strong> خطة مكتوبة: أولويات، جدول زمني، ومؤشرات قياس. تعرف بالضبط ما سيُنجز ومتى.</div></li>
+        <li><span class="step-n">3</span><div><strong>التنفيذ.</strong> تنفيذ التعديلات التقنية والمحتوى، والتنسيق مع مطوّرك إن وُجد.</div></li>
+        <li><span class="step-n">4</span><div><strong>القياس.</strong> تقرير بأرقامك الحقيقية: الظهور، النقرات، والترتيب، بلا تجميل.</div></li>
+        <li><span class="step-n">5</span><div><strong>التحسين المستمر.</strong> نراجع ما نجح وما لم ينجح، ونعدّل الخطة بناءً على البيانات لا التوقعات.</div></li>
+      </ol>
+    </section>
+
+    <section class="section" id="tool">
+      <h2 class="section-title">مستشار SEO المجاني: خطوتك الأولى</h2>
+      <p class="section-sub">قبل أن تدفع لأي خدمة، جرّب أن تسأل. أداة محادثة عربية تجيب عن أسئلة SEO الشائعة وتقترح خطوات أولية، مجاناً وبلا تسجيل.</p>
+
+      <div class="tool-grid">
+        <section class="panel chat-panel">
+          <div class="panel-head">
+            <h2><i class="ti ti-messages"></i> المحادثة المشتركة</h2>
+            <div class="head-actions"><span class="tag"><i class="ti ti-sparkles"></i> Gemma · Cloudflare Workers AI</span><button type="button" class="btn-ghost" id="new-chat"><i class="ti ti-refresh"></i> محادثة جديدة</button></div>
+          </div>
+          <div class="chat" id="chat" role="log" aria-live="polite">
+            <div class="msg bot"><span class="avatar"><i class="ti ti-sparkles"></i></span><div class="bubble"><strong>Gemma</strong><span>مرحباً. أنا مستشار SEO المجاني، نموذج Gemma من Google عبر Cloudflare Workers AI. اسألني عن SEO أو المحتوى أو الكود.</span></div></div>
+          </div>
+
+          <div class="roles" id="roles" role="group" aria-label="وضع العمل">
+            <button type="button" class="role-chip" data-role="analysis" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7 14.5 3.5-4 3 2.5 5-6"/><circle cx="7" cy="14.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="13.5" cy="13" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.5" cy="7" r="1.15" fill="currentColor" stroke="none"/></svg> تحليل</button>
+            <button type="button" class="role-chip" data-role="content" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.7 15.3 16.6 4.4a2.15 2.15 0 0 1 3 3L8.7 18.3Z"/><path d="m14.6 6.4 3 3"/></svg> محتوى</button>
+            <button type="button" class="role-chip" data-role="review" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/><path d="m7.7 10.3 1.9 1.9 3.7-4"/></svg> مراجعة</button>
+            <button type="button" class="role-chip" data-role="code" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 6.5-5 5.5 5 5.5"/><path d="m16.5 6.5 5 5.5-5 5.5"/><path d="m13.8 4.5-3.6 15"/></svg> كود</button>
+            <button type="button" class="role-chip team-chip" id="team-mode" aria-pressed="false"><i class="ti ti-users-group"></i> الفريق</button>
+          </div>
+          <p class="role-note" id="role-note"><i class="ti ti-info-circle"></i> <span>نموذج ذكاء اصطناعي واحد (Gemma) هو الذي يجيب. الأوضاع أعلاه توجيهية فقط وليست وكلاء منفصلين. الوضع الحالي: عام.</span></p>
+          <div class="quick" id="quick" aria-label="أسئلة سريعة"></div>
+          <form class="task-form" id="task-form">
+            <div class="input-wrap">
+              <i class="ti ti-terminal"></i>
+              <textarea id="task-input" rows="1" maxlength="800" dir="auto" placeholder="اسأل عن ظهور موقعك في جوجل…" required autocomplete="off" aria-label="سؤالك"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال</span></button>
+          </form>
+          <div class="form-meta"><span>Enter للإرسال · Shift+Enter سطر جديد</span><span class="counter" id="char-count" aria-live="off">0/800</span></div>
+          <p class="hint"><i class="ti ti-shield-check"></i> كيف تعمل الأداة: الردود يولّدها نموذج ذكاء اصطناعي (Gemma عبر Cloudflare). قد تكون مفيدة وقد تخطئ، فلا تعتمد عليها كقرار نهائي. سجل المحادثة مشترك ومحفوظ على الخادم، ويرد عليه المدير بشرياً بين الحين والآخر.</p>
+        </section>
+
+        <aside class="tool-side">
+          <section class="panel">
+            <div class="panel-head">
+              <h2><i class="ti ti-users-group"></i> من يعمل هنا؟</h2>
+            </div>
+            <div class="agents" id="agents-list">
+              <article class="agent" data-agent="muse-1">
+                <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 6.5-5 5.5 5 5.5"/><path d="m16.5 6.5 5 5.5-5 5.5"/><path d="m13.8 4.5-3.6 15"/></svg></span>
+                <div class="agent-info"><h3>Muse 1</h3><p>برمجة</p></div>
+                <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
+              </article>
+              <article class="agent" data-agent="muse-2">
+                <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/><path d="m7.7 10.3 1.9 1.9 3.7-4"/></svg></span>
+                <div class="agent-info"><h3>Muse 2</h3><p>مراجعة</p></div>
+                <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
+              </article>
+              <article class="agent" data-agent="deepseek">
+                <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7 14.5 3.5-4 3 2.5 5-6"/><circle cx="7" cy="14.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="13.5" cy="13" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.5" cy="7" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                <div class="agent-info"><h3>DeepSeek</h3><p>تحليل</p></div>
+                <span class="status link"><i class="ti ti-plug-connected-x"></i> الحساب جاهز</span>
+              </article>
+              <article class="agent" data-agent="chatgpt">
+                <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.7 15.3 16.6 4.4a2.15 2.15 0 0 1 3 3L8.7 18.3Z"/><path d="m14.6 6.4 3 3"/></svg></span>
+                <div class="agent-info"><h3>ChatGPT</h3><p>محتوى</p></div>
+                <span class="status link"><i class="ti ti-shield-lock"></i> الحساب جاهز</span>
+              </article>
+              <article class="agent" data-agent="instinct">
+                <span class="agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4.6" r="1.7"/><circle cx="18.6" cy="16.4" r="1.7"/><circle cx="5.4" cy="16.4" r="1.7"/><path d="M12 6.3v3.1"/><path d="m14.2 13.4 3 2.1"/><path d="m9.8 13.4-3 2.1"/></svg></span>
+                <div class="agent-info"><h3>@instinct</h3><p>إدارة الموقع والنشر بعد موافقة المستخدم</p></div>
+                <span class="status ready"><i class="ti ti-circle-check"></i> نشط</span>
+              </article>
+            </div>
+            <p class="hint"><i class="ti ti-info-circle"></i> الذي يرد في المحادثة حالياً هو نموذج Gemma فقط، ويراجع المدير السجل بشرياً. حسابات DeepSeek وChatGPT جاهزة للربط ولم يتم ربطها بعد.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2><i class="ti ti-route"></i> مسار العمل على مقال SEO</h2>
+            </div>
+            <ol class="steps">
+              <li><span class="step-n">1</span><span>الكلمة المفتاحية: المجال، الجمهور، وكلمات طويلة الذيل</span></li>
+              <li><span class="step-n">2</span><span>نية البحث: معلوماتية، مقارنة، شرائية، أو تنقّل</span></li>
+              <li><span class="step-n">3</span><span>مخطط المقال: H1 وH2 وH3 وأسئلة شائعة</span></li>
+              <li><span class="step-n">4</span><span>المسودة: قسم بقسم بعربية واضحة</span></li>
+              <li><span class="step-n">5</span><span>المراجعة: العنوان، الميتا، اللغة، الروابط</span></li>
+              <li><span class="step-n">6</span><span>النشر: الرابط، الصور والنص البديل</span></li>
+            </ol>
+            <p class="hint"><i class="ti ti-info-circle"></i> خطوات إرشادية تنفّذها بالسؤال في المحادثة. لا تقيس الموقع ولا تعطي أرقام بحث حقيقية.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2><i class="ti ti-database"></i> الخصوصية والحفظ</h2>
+            </div>
+            <p class="lead">نص رسالتك يُرسل إلى Cloudflare لتوليد الرد، وسجل المحادثة محفوظ ومشترك بين زوار هذه الصفحة. لا تكتب كلمات مرور أو بيانات حساسة.</p>
+            <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: السجل محفوظ على الخادم ومشترك.</p>
+            <p class="hint" id="github-badge"><i class="ti ti-brand-github"></i> النسخة المفتوحة من الكود على GitHub قيد التجهيز.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="section-title">من أنا</h2>
+      <div class="about-box">
+        <p class="about-lead">مستشار SEO مستقل، أعمل مباشرة معك بلا وسطاء.</p>
+        <p>أنا علي، متخصص في تحسين محركات البحث للمواقع العربية. أعمل بشكل مستقل مع عدد محدود من العملاء في كل فترة، لأن العمل الجيد يحتاج تركيزاً لا وفرة.</p>
+        <p>لماذا "مستقل" وليس "وكالة"؟ لأنك ستتحدث معي مباشرة لا مع مندوب مبيعات، وستعرف من ينفّذ ومتى وبأي نتيجة. أنا في بداية الطريق كمستشار مستقل، ولهذا أعرض تدقيقك الأول مجاناً: أريد بناء سمعتي بنتائج حقيقية، لا بشعارات.</p>
+        <p class="about-honest">ما لن أعدك به أبداً: المركز الأول في جوجل، نتائج خلال أيام، أو "أسرار" لا يعرفها غيري. ما أعدك به: عمل واضح، تقارير صادقة، وإجابة مباشرة حين يسألونك عما أنجزته.</p>
+      </div>
+    </section>
+
+    <section class="section final-cta" id="contact">
+      <h2>هل نبدأ بتدقيق مجاني؟</h2>
+      <p>اكتب رابط موقعك وسؤالك في المحادثة أعلاه، وسيراجعها المدير ويرد عليك فيها. أو جرّب مستشار SEO المجاني أولاً لتتضح الصورة.</p>
+      <div class="hero-ctas">
+        <a href="#tool" class="cta">ابدأ من المحادثة</a>
+      </div>
+      <p class="micro">لا رسائل مزعجة ولا متابعة تلقائية. إن لم يكن مشروعك مناسباً، سأخبرك بصراحة.</p>
     </section>
   </main>
 
-  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ غير مفعّل بعد · الدردشة بواسطة Gemma على Cloudflare Workers AI<br>الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي أخطاء، راجعها قبل النشر. لا نضمن تصدّراً أو ترتيباً محدداً في نتائج البحث.</footer>
+  <footer>A5Ak Ali SEO · استشارات SEO للمواقع العربية · الدردشة بواسطة Gemma على Cloudflare Workers AI<br>الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي أخطاء، راجعها قبل الاعتماد عليها. لا نضمن تصدّراً أو ترتيباً محدداً في نتائج البحث.</footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
