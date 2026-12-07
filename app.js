@@ -95,7 +95,7 @@
     approveBtn.addEventListener('click', function () {
       approvedMsg.hidden = false;
       var save = document.getElementById('save-status');
-      if (save) save.textContent = 'الحالة: وافق المدير — التوزيع جاهز للحفظ عبر GitHub الخاص بعد الربط.';
+      if (save) save.textContent = 'الحالة: موافقة تجريبية فقط، الحفظ غير مفعّل بعد.';
     });
   }
 })();
