@@ -147,3 +147,8 @@ footer i{color:var(--g-dim)}
 }
 @media(prefers-reduced-motion:reduce){#matrix{display:none}.typing::after{animation:none;content:"..."}}
 .copy-btn span{display:inline}.copy-btn i{display:inline}
+
+/* --- v4: inline SVG icon set --- */
+.agent-icon svg{width:22px;height:22px;display:block}
+.brand-mark svg{width:26px;height:26px;display:block}
+.role-chip svg{width:15px;height:15px;flex:none}
