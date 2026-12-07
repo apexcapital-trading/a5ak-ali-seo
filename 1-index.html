@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A5Ak Ali SEO — فريق الوكلاء</title>
+  <meta name="description" content="مساحة عمل لفريق من خمسة وكلاء في محادثة واحدة، والمدير يوافق في النهاية.">
+  <meta name="theme-color" content="#050807">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><i class="ti ti-terminal-2"></i></span>
+      <div class="brand-text">
+        <strong>A5Ak Ali SEO</strong>
+        <small>فريق وكلاء · محادثة واحدة · المدير يوافق بالآخر</small>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><i class="ti ti-lock"></i> HTTPS · مشفّر</span>
+      <span class="badge"><i class="ti ti-eye-off"></i> خاص · Private</span>
+      <span class="badge badge-warn" id="github-badge"><i class="ti ti-brand-github"></i> GitHub: غير مربوط بعد</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="col-side">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><i class="ti ti-user-shield"></i> لوحة المدير</h2>
+        </div>
+        <p class="lead">أنت المدير. أرسل المهمة مرة واحدة، يتناقش الوكلاء ويختار كل واحد دوره، وأنت توافق بالآخر.</p>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span>اكتب المهمة في الأسفل</span></li>
+          <li><span class="step-n">2</span><span>كل وكيل يقترح دوره</span></li>
+          <li><span class="step-n">3</span><span>اضغط «موافقة المدير» لبدء التنفيذ</span></li>
+        </ol>
+        <div class="save-box">
+          <div class="save-title"><i class="ti ti-database"></i> الحفظ</div>
+          <p>الحفظ عبر GitHub، مستودع خاص Private.<br>نسخة احتياطية على جوالك: راجع ملف <code>BACKUP.md</code>.</p>
+          <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: نموذج تجريبي، لم يُحفظ شيء بعد.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><i class="ti ti-users-group"></i> الوكلاء</h2>
+          <span class="count">5</span>
+        </div>
+        <div class="agents" id="agents-list">
+          <article class="agent" data-agent="muse-1">
+            <span class="agent-icon"><i class="ti ti-code"></i></span>
+            <div class="agent-info"><h3>Muse 1</h3><p>برمجة</p></div>
+            <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
+          </article>
+          <article class="agent" data-agent="muse-2">
+            <span class="agent-icon"><i class="ti ti-eye-check"></i></span>
+            <div class="agent-info"><h3>Muse 2</h3><p>مراجعة</p></div>
+            <span class="status ready"><i class="ti ti-circle-check"></i> جاهز</span>
+          </article>
+          <article class="agent" data-agent="deepseek">
+            <span class="agent-icon"><i class="ti ti-chart-dots-3"></i></span>
+            <div class="agent-info"><h3>DeepSeek</h3><p>تحليل</p></div>
+            <span class="status link"><i class="ti ti-plug-connected-x"></i> يحتاج ربط</span>
+          </article>
+          <article class="agent" data-agent="chatgpt">
+            <span class="agent-icon"><i class="ti ti-pencil-star"></i></span>
+            <div class="agent-info"><h3>ChatGPT</h3><p>محتوى</p></div>
+            <span class="status link"><i class="ti ti-shield-lock"></i> VPN + ربط</span>
+          </article>
+          <article class="agent" data-agent="instinct">
+            <span class="agent-icon"><i class="ti ti-brand-telegram"></i></span>
+            <div class="agent-info"><h3>@instinct</h3><p>إدارة مواقع ومهام</p></div>
+            <span class="status link"><i class="ti ti-plug-connected-x"></i> يحتاج ربط</span>
+          </article>
+        </div>
+        <p class="hint"><i class="ti ti-info-circle"></i> الأدوار النهائية تُحدَّد حسب المهمة، باتفاق الوكلاء بينهم.</p>
+      </section>
+    </aside>
+
+    <section class="panel chat-panel">
+      <div class="panel-head">
+        <h2><i class="ti ti-messages"></i> المحادثة المشتركة</h2>
+        <span class="tag"><i class="ti ti-flask"></i> عرض تجريبي</span>
+      </div>
+      <div class="chat" id="chat" role="log" aria-live="polite">
+        <div class="msg manager"><span class="avatar"><i class="ti ti-user"></i></span><div class="bubble"><strong>المدير</strong><span>بدنا نعمل صفحة هبوط لمشروعنا، مع تحسين SEO.</span></div></div>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-code"></i></span><div class="bubble"><strong>Muse 1</strong><span>أنا آخذ البرمجة: الصفحة والهيكل.</span></div></div>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-chart-dots-3"></i></span><div class="bubble"><strong>DeepSeek</strong><span>أنا آخذ التحليل: الكلمات والمنافسين.</span></div></div>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-pencil-star"></i></span><div class="bubble"><strong>ChatGPT</strong><span>أنا آخذ المحتوى: العناوين والنص.</span></div></div>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-eye-check"></i></span><div class="bubble"><strong>Muse 2</strong><span>أنا أراجع الكود والمحتوى قبل النشر.</span></div></div>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-brand-telegram"></i></span><div class="bubble"><strong>@instinct</strong><span>وأنا أدير الموقع وأنشر الصفحة بعد الموافقة.</span></div></div>
+        <div class="msg manager"><span class="avatar"><i class="ti ti-user"></i></span><div class="bubble"><strong>المدير</strong><span>موافق، بلّشوا. <i class="ti ti-circle-check inline-ok"></i></span></div></div>
+      </div>
+
+      <div class="distribution" id="distribution" hidden>
+        <h3><i class="ti ti-list-check"></i> توزيع المهمة</h3>
+        <ul id="distribution-list"></ul>
+        <button id="approve-btn" type="button" class="btn btn-primary"><i class="ti ti-circle-check"></i> موافقة المدير: ابدأ التنفيذ</button>
+        <p class="approved" id="approved-msg" hidden><i class="ti ti-check"></i> تمت الموافقة. الوكلاء بدأوا التنفيذ (عرض تجريبي).</p>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <div class="input-wrap">
+          <i class="ti ti-terminal"></i>
+          <input id="task-input" type="text" placeholder="اكتب المهمة هنا… مثال: جهّز مقال SEO عن التداول" required autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال المهمة</span></button>
+      </form>
+      <p class="hint"><i class="ti ti-shield-check"></i> هذا نموذج واجهة فقط. لا يرسل أي بيانات ولا يتصل بأي وكيل حقيقي قبل الربط.</p>
+    </section>
+  </main>
+
+  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ: GitHub خاص + نسخة على الجوال</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
