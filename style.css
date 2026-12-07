@@ -272,3 +272,39 @@ main{position:relative;z-index:1}
   .mk-overview{height:620px}
   .mk-screener{height:560px}
 }
+
+/* ===== Markets v2: full-screen chart, page gate, PWA ===== */
+.mk-gate{position:fixed;inset:0;z-index:50;border-radius:0}
+.mk-locked{overflow:hidden}
+#mk-app[hidden]{display:none}
+.nav-install{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(53,224,138,.08);color:var(--g);font:inherit;font-size:13px;cursor:pointer}
+.nav-install:hover{background:rgba(53,224,138,.14)}
+.nav-install[hidden]{display:none}
+.mk-first{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:540px}
+.mk-first .topbar{position:static;flex:none}
+.mk-first .mk-tape{flex:none}
+.mk-first .mk-chart-panel{flex:1;min-height:0;display:flex;flex-direction:column;margin:12px clamp(10px,2.5vw,24px) 16px}
+.mk-first .mk-chart{flex:1;min-height:0;height:auto}
+.mk-chart-panel .panel-head{padding-bottom:8px;margin-bottom:8px}
+@media (max-width:720px){
+  .mk-first{min-height:480px}
+  .mk-first .mk-chart{min-height:0;height:auto}
+  .mk-chart-panel .panel-head .tag{display:none}
+}
+
+/* ===== Ali Alhag ICT template ===== */
+.ict-panel{scroll-margin-top:80px}
+.ict-badge{display:inline-block;padding:2px 14px;border-radius:8px;background:linear-gradient(135deg,rgba(53,224,138,.25),rgba(53,190,224,.15));border:1px solid var(--line-strong);color:var(--g);font-family:var(--mono);font-size:15px;letter-spacing:.5px;direction:ltr}
+.ict-toolbar{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
+.ict-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ict-chip{padding:5px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font:inherit;font-size:12.5px;font-family:var(--mono);cursor:pointer;transition:all .15s}
+.ict-chip:hover{border-color:var(--line-strong);color:var(--g-soft)}
+.ict-chip.ict-active{background:rgba(53,224,138,.12);border-color:var(--line-strong);color:var(--g)}
+.ict-chart-wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ict-chart{position:relative;height:520px}
+.ict-overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ict-status{margin:10px 0 0;font-family:var(--mono);font-size:12px;color:var(--g-dim);direction:ltr;text-align:right}
+.ict-note{margin:8px 0 0;color:var(--muted);font-size:12.5px}
+@media (max-width:720px){
+  .ict-chart{height:420px}
+}
