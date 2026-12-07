@@ -1,6 +1,5 @@
-// A5Ak Ali SEO — front-end demo only.
-// No API calls, no secrets, no tokens, no .env.
-// The real agents are linked later, by the user himself.
+// A5Ak Ali SEO — front-end.
+// Chat calls a Cloudflare Pages Function (Workers AI). No secrets, tokens or keys live here.
 
 // 1) Matrix rain
 (function () {
@@ -27,24 +26,15 @@
   }, 50);
 })();
 
-// 2) Demo chat — manager sends a task, agents reply in turn proposing their role
+// 2) Chat — real answers from Gemma via Cloudflare Workers AI
 (function () {
+  var ENDPOINT = 'https://a5ak-chat.pages.dev/';
   var form = document.getElementById('task-form');
   var input = document.getElementById('task-input');
   var chat = document.getElementById('chat');
-  var dist = document.getElementById('distribution');
-  var distList = document.getElementById('distribution-list');
-  var approveBtn = document.getElementById('approve-btn');
-  var approvedMsg = document.getElementById('approved-msg');
   if (!form || !chat) return;
-
-  var replies = [
-    ['Muse 1', 'ti-code', 'أنا آخذ البرمجة: بناء الصفحة / الكود.'],
-    ['DeepSeek', 'ti-chart-dots-3', 'أنا آخذ التحليل: الكلمات والمنافسين.'],
-    ['ChatGPT', 'ti-pencil-star', 'أنا آخذ المحتوى: العناوين والنص.'],
-    ['Muse 2', 'ti-eye-check', 'أنا أراجع الكود والمحتوى قبل النشر.'],
-    ['@instinct', 'ti-brand-telegram', 'وأنا أدير الموقع وأنشر بعد موافقة المدير.']
-  ];
+  var history = [];
+  var busy = false;
 
   function addMsg(who, icon, text, cls) {
     var div = document.createElement('div');
@@ -59,6 +49,7 @@
     var strong = document.createElement('strong');
     strong.textContent = who;
     var span = document.createElement('span');
+    span.style.whiteSpace = 'pre-wrap';
     span.textContent = text;
     bubble.appendChild(strong);
     bubble.appendChild(span);
@@ -66,36 +57,46 @@
     div.appendChild(bubble);
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
+    return div;
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (busy) return;
     var task = input.value.trim();
     if (!task) return;
     addMsg('المدير', 'ti-user', task, 'manager');
     input.value = '';
-    approvedMsg.hidden = true;
+    history.push({ role: 'user', content: task });
+    busy = true;
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    var wait = addMsg('Gemma', 'ti-sparkles', 'يكتب الرد…', 'bot');
 
-    replies.forEach(function (r, i) {
-      setTimeout(function () { addMsg(r[0], r[1], r[2], 'bot'); }, 600 * (i + 1));
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 45000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: history.slice(-10) }),
+      signal: ctl.signal
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+    }).then(function (res) {
+      if (!res.ok || !res.d || !res.d.reply) throw new Error('bad');
+      history.push({ role: 'assistant', content: res.d.reply });
+      wait.querySelector('strong').textContent = 'Gemma · ' + (res.d.provider || 'Cloudflare Workers AI');
+      wait.querySelector('span:last-child').textContent = res.d.reply;
+    }).catch(function () {
+      history.pop();
+      wait.classList.add('error');
+      wait.querySelector('strong').textContent = 'خطأ';
+      wait.querySelector('span:last-child').textContent = 'تعذّر الاتصال بالخدمة الآن (قد يكون الحد المجاني اليومي انتهى أو الخدمة متوقفة مؤقتاً). حاول لاحقاً.';
+    }).then(function () {
+      clearTimeout(timer);
+      busy = false;
+      if (btn) btn.disabled = false;
+      chat.scrollTop = chat.scrollHeight;
     });
-
-    setTimeout(function () {
-      distList.innerHTML = '';
-      replies.forEach(function (r) {
-        var li = document.createElement('li');
-        li.textContent = r[0] + ' — ' + r[2];
-        distList.appendChild(li);
-      });
-      dist.hidden = false;
-    }, 600 * (replies.length + 1));
   });
-
-  if (approveBtn) {
-    approveBtn.addEventListener('click', function () {
-      approvedMsg.hidden = false;
-      var save = document.getElementById('save-status');
-      if (save) save.textContent = 'الحالة: موافقة تجريبية فقط، الحفظ غير مفعّل بعد.';
-    });
-  }
 })();

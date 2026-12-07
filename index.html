@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A5Ak Ali SEO — فريق الوكلاء</title>
-  <meta name="description" content="عرض تجريبي لمساحة عمل فريق من خمسة وكلاء في محادثة واحدة. غير متصل بأي وكيل حقيقي.">
+  <meta name="description" content="مساحة عمل مع محادثة حقيقية مدعومة بنموذج Gemma (Google) عبر Cloudflare Workers AI. وكلاء DeepSeek وChatGPT غير مربوطين بعد.">
   <meta name="theme-color" content="#050807">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,15 +37,15 @@
         <div class="panel-head">
           <h2><i class="ti ti-user-shield"></i> لوحة المدير</h2>
         </div>
-        <p class="lead">هذا عرض تجريبي يحاكي طريقة العمل بعد الربط: ترسل المهمة مرة واحدة، يقترح كل وكيل دوره، وأنت توافق بالآخر. لا يوجد وكيل حقيقي متصل حالياً.</p>
+        <p class="lead">المحادثة في الأسفل حقيقية: تكتب سؤالك فيرد عليك نموذج Gemma (من Google) المشغّل على Cloudflare Workers AI. ربط الوكلاء الآخرين (DeepSeek وChatGPT وغيرهما) لم يتم بعد.</p>
         <ol class="steps">
-          <li><span class="step-n">1</span><span>اكتب مهمة تجريبية في الأسفل</span></li>
-          <li><span class="step-n">2</span><span>ردود الوكلاء هنا محاكاة محلية</span></li>
-          <li><span class="step-n">3</span><span>«موافقة المدير» تجريبية ولا تنفّذ شيئاً</span></li>
+          <li><span class="step-n">1</span><span>اكتب سؤالك أو مهمتك في الأسفل</span></li>
+          <li><span class="step-n">2</span><span>يرد نموذج Gemma فعلاً، وليس محاكاة</span></li>
+          <li><span class="step-n">3</span><span>الردود نصية فقط ولا تنفّذ أي إجراء</span></li>
         </ol>
         <div class="save-box">
           <div class="save-title"><i class="ti ti-database"></i> الحفظ</div>
-          <p>الحفظ عبر مستودع GitHub خاص Private هو الخطة بعد الربط، وهو غير مفعّل الآن.<br>لا يُحفظ أي شيء من هذه الصفحة.</p>
+          <p>الحفظ عبر مستودع GitHub خاص Private هو الخطة بعد الربط، وهو غير مفعّل الآن.<br>لا يُحفظ أي شيء من هذه الصفحة. نص رسالتك يُرسل إلى Cloudflare لتوليد الرد.</p>
           <p class="save-status" id="save-status"><i class="ti ti-point-filled"></i> الحالة: الحفظ غير مفعّل بعد.</p>
         </div>
       </section>
@@ -82,7 +82,7 @@
             <span class="status link"><i class="ti ti-plug-connected-x"></i> يحتاج ربط</span>
           </article>
         </div>
-        <p class="hint"><i class="ti ti-info-circle"></i> بعد الربط، ستُحدَّد الأدوار حسب المهمة باتفاق الوكلاء. هنا الأدوار ثابتة للعرض فقط.</p>
+        <p class="hint"><i class="ti ti-info-circle"></i> بعد الربط، ستُحدَّد الأدوار حسب المهمة باتفاق الوكلاء. حالياً الذي يرد هو نموذج Gemma فقط.</p>
         <p class="hint">مهارات Blender (94 مهارة، رخصة MIT): مسجّلة في المشروع فقط، غير مفعّلة. تحتاج Blender + Blender MCP مربوطَين ويعملان. لا توجد قدرة 3D حالياً.</p>
       </section>
     </aside>
@@ -90,37 +90,24 @@
     <section class="panel chat-panel">
       <div class="panel-head">
         <h2><i class="ti ti-messages"></i> المحادثة المشتركة</h2>
-        <span class="tag"><i class="ti ti-flask"></i> عرض تجريبي</span>
+        <span class="tag"><i class="ti ti-sparkles"></i> Gemma · Cloudflare Workers AI</span>
       </div>
       <div class="chat" id="chat" role="log" aria-live="polite">
-        <div class="msg manager"><span class="avatar"><i class="ti ti-user"></i></span><div class="bubble"><strong>المدير</strong><span>بدنا نعمل صفحة هبوط لمشروعنا، مع تحسين SEO.</span></div></div>
-        <div class="msg bot"><span class="avatar"><i class="ti ti-code"></i></span><div class="bubble"><strong>Muse 1</strong><span>أنا آخذ البرمجة: الصفحة والهيكل.</span></div></div>
-        <div class="msg bot"><span class="avatar"><i class="ti ti-chart-dots-3"></i></span><div class="bubble"><strong>DeepSeek</strong><span>أنا آخذ التحليل: الكلمات والمنافسين.</span></div></div>
-        <div class="msg bot"><span class="avatar"><i class="ti ti-pencil-star"></i></span><div class="bubble"><strong>ChatGPT</strong><span>أنا آخذ المحتوى: العناوين والنص.</span></div></div>
-        <div class="msg bot"><span class="avatar"><i class="ti ti-eye-check"></i></span><div class="bubble"><strong>Muse 2</strong><span>أنا أراجع الكود والمحتوى قبل النشر.</span></div></div>
-        <div class="msg bot"><span class="avatar"><i class="ti ti-brand-telegram"></i></span><div class="bubble"><strong>@instinct</strong><span>وأنا أدير الموقع وأنشر الصفحة بعد الموافقة.</span></div></div>
-        <div class="msg manager"><span class="avatar"><i class="ti ti-user"></i></span><div class="bubble"><strong>المدير</strong><span>موافق، بلّشوا. <i class="ti ti-circle-check inline-ok"></i></span></div></div>
-      </div>
-
-      <div class="distribution" id="distribution" hidden>
-        <h3><i class="ti ti-list-check"></i> توزيع المهمة</h3>
-        <ul id="distribution-list"></ul>
-        <button id="approve-btn" type="button" class="btn btn-primary"><i class="ti ti-circle-check"></i> موافقة المدير (تجريبي)</button>
-        <p class="approved" id="approved-msg" hidden><i class="ti ti-check"></i> تمت الموافقة التجريبية. لم يبدأ أي تنفيذ حقيقي.</p>
+        <div class="msg bot"><span class="avatar"><i class="ti ti-sparkles"></i></span><div class="bubble"><strong>Gemma</strong><span>مرحباً علي. أنا نموذج Gemma من Google، أعمل عبر Cloudflare Workers AI. اسألني عن SEO أو المحتوى أو الكود. أنا لست DeepSeek ولا ChatGPT.</span></div></div>
       </div>
 
       <form class="task-form" id="task-form">
         <div class="input-wrap">
           <i class="ti ti-terminal"></i>
-          <input id="task-input" type="text" placeholder="اكتب المهمة هنا… مثال: جهّز مقال SEO عن التداول" required autocomplete="off">
+          <input id="task-input" type="text" placeholder="اكتب سؤالك هنا… مثال: اقترح عناوين SEO لمقال عن التداول" required autocomplete="off">
         </div>
-        <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال المهمة</span></button>
+        <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i> <span>إرسال</span></button>
       </form>
-      <p class="hint"><i class="ti ti-shield-check"></i> هذا نموذج واجهة فقط. لا يرسل أي بيانات ولا يتصل بأي وكيل حقيقي قبل الربط.</p>
+      <p class="hint"><i class="ti ti-shield-check"></i> رسالتك تُرسل إلى Cloudflare Workers AI ويرد Gemma. لا تكتب كلمات مرور أو بيانات حساسة. الحد اليومي مجاني ومحدود، وقد يتوقف الرد مؤقتاً عند استهلاكه.</p>
     </section>
   </main>
 
-  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ غير مفعّل بعد · عرض تجريبي</footer>
+  <footer><i class="ti ti-lock"></i> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ غير مفعّل بعد · الدردشة بواسطة Gemma على Cloudflare Workers AI</footer>
 
   <script src="app.js"></script>
 </body>

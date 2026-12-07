@@ -108,3 +108,6 @@ footer i{color:var(--g-dim)}
   .status{margin-inline-start:52px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.msg.error .bubble { border-color: #ff5a5a; }
+.msg.error .bubble strong { color: #ff8a8a; }
