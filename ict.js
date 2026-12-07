@@ -136,7 +136,7 @@
         out.push({ t: c.time, label: mark });
       }
     });
-    return out;
+    return out.slice(-12);
   }
 
   /* ---------- rendering ---------- */
