@@ -106,7 +106,7 @@
     }
   });
 
-  function addMsg(who, icon, text, cls) {
+  function addMsg(who, icon, text, cls, iso) {
     var div = document.createElement('div');
     div.className = 'msg ' + cls;
     var av = document.createElement('span');
@@ -123,11 +123,46 @@
     span.textContent = text;
     bubble.appendChild(strong);
     bubble.appendChild(span);
+    if (iso) {
+      var t = document.createElement('time');
+      t.className = 'stamp';
+      t.dateTime = iso;
+      var d = new Date(iso);
+      if (!isNaN(d)) {
+        t.textContent = new Intl.DateTimeFormat('ar', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Damascus' }).format(d);
+        t.title = new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Damascus' }).format(d);
+        bubble.appendChild(t);
+      }
+    }
     div.appendChild(av);
     div.appendChild(bubble);
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
     return div;
+  }
+
+  // Load shared server-side history (survives refresh and devices)
+  function loadHistory() {
+    return fetch(ENDPOINT + 'history?limit=50').then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (d) {
+      var msgs = (d && d.messages) || [];
+      if (!msgs.length) return;
+      chat.innerHTML = '';
+      msgs.forEach(function (m) {
+        if (m.role === 'user') {
+          addMsg('المدير', 'ti-user', m.content, 'manager', m.ts);
+          history.push({ role: 'user', content: m.content });
+        } else if (m.role === 'assistant') {
+          var el = addMsg((m.author || 'Gemma') + ' · Cloudflare Workers AI', 'ti-sparkles', m.content, 'bot', m.ts);
+          addCopy(el, m.content);
+          history.push({ role: 'assistant', content: m.content });
+        } else if (m.role === 'manager') {
+          addMsg(m.author || 'المدير · Instinct', 'ti-headset', m.content, 'instinct', m.ts);
+        }
+      });
+    }).catch(function () { /* history unavailable: keep welcome */ });
   }
 
   function addCopy(msgEl, text) {
@@ -204,7 +239,7 @@
     call(0).then(function (res) {
       if (!res.ok || !res.d || !res.d.reply) throw new Error('bad');
       history.push({ role: 'assistant', content: res.d.reply });
-      var label = 'Gemma · ' + (res.d.provider || 'Cloudflare Workers AI') + (role ? ' · وضع ' + ROLES[role].name : '');
+      var label = (res.d.model || 'Gemma') + ' · ' + (res.d.provider || 'Cloudflare Workers AI') + (role ? ' · وضع ' + ROLES[role].name : '');
       wait.querySelector('strong').textContent = label;
       var sp = wait.querySelector('.bubble > span');
       sp.classList.remove('typing');
@@ -225,6 +260,7 @@
     });
   });
 
+  loadHistory();
   renderQuick();
   autosize();
 })();

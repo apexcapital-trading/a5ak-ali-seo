@@ -152,3 +152,10 @@ footer i{color:var(--g-dim)}
 .agent-icon svg{width:22px;height:22px;display:block}
 .brand-mark svg{width:26px;height:26px;display:block}
 .role-chip svg{width:15px;height:15px;flex:none}
+
+/* Manager (Instinct) replies + timestamps */
+.msg.instinct{align-self:flex-end;flex-direction:row-reverse}
+.msg.instinct .avatar{background:rgba(150,120,255,.18);border-color:rgba(150,120,255,.5);color:#c9b3ff}
+.msg.instinct .bubble{background:rgba(150,120,255,.09);border-color:rgba(150,120,255,.35)}
+.msg.instinct .bubble strong{color:#c9b3ff}
+.stamp{display:block;margin-top:5px;font-size:10px;color:rgba(234,255,240,.42);text-align:left}
