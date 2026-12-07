@@ -26,10 +26,11 @@
     setLocked(true);
   }
 
+  /* 'ok' | 'unauthorized' | 'error' — a network error is not a wrong password */
   function validateKey(k) {
     return fetch(ENDPOINT + 'history?limit=1', { headers: { 'X-Access-Key': k } })
-      .then(function (r) { return r.ok; })
-      .catch(function () { return false; });
+      .then(function (r) { return r.status === 401 ? 'unauthorized' : (r.ok ? 'ok' : 'error'); })
+      .catch(function () { return 'error'; });
   }
 
   function tryUnlock() {
@@ -38,9 +39,9 @@
     if (!k) return;
     gateErr.hidden = true;
     gateBtn.disabled = true;
-    validateKey(k).then(function (ok) {
+    validateKey(k).then(function (res) {
       gateBtn.disabled = false;
-      if (!ok) { gateErr.hidden = false; return; }
+      if (res !== 'ok') { gateErr.hidden = false; return; }
       GATE.key = k;
       try { localStorage.setItem(KEY_STORAGE, k); } catch (e) {}
       setLocked(false);
@@ -208,7 +209,7 @@
   if (GATE.key) {
     setLocked(false);
     loadWidgets();
-    validateKey(GATE.key).then(function (ok) { if (!ok) forceRelock(); });
+    validateKey(GATE.key).then(function (res) { if (res === 'unauthorized') forceRelock(); });
   } else {
     setLocked(true);
   }
