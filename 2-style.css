@@ -1,0 +1,97 @@
+/* A5Ak Ali SEO — Matrix / hacker style */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #000; color: #00ff41;
+  font-family: "Courier New", monospace; min-height: 100vh;
+}
+#matrix { position: fixed; inset: 0; opacity: 0.30; z-index: 0; }
+
+.topbar {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: space-between; align-items: center;
+  padding: 16px 24px; border-bottom: 1px solid #00ff41;
+  background: rgba(0, 0, 0, 0.85);
+}
+.logo { display: flex; gap: 12px; align-items: center; }
+.logo-mark {
+  font-size: 32px; font-weight: bold; color: #000;
+  background: #00ff41; padding: 6px 10px; border-radius: 8px;
+  box-shadow: 0 0 16px #00ff41;
+}
+.logo strong { display: block; font-size: 24px; text-shadow: 0 0 10px #00ff41; }
+.logo small { color: #aaffaa; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  border: 1px solid #00ff41; border-radius: 20px;
+  padding: 6px 12px; font-size: 13px; background: rgba(0, 255, 65, 0.08);
+}
+
+.layout {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 300px 1fr; gap: 16px;
+  max-width: 1100px; margin: 0 auto; padding: 20px;
+}
+.panel {
+  border: 1px solid #00ff41; border-radius: 14px;
+  padding: 18px; background: rgba(0, 0, 0, 0.82);
+}
+.panel h2 { margin-top: 0; font-size: 20px; text-shadow: 0 0 8px #00ff41; }
+.manager { grid-row: span 2; }
+.rules { padding-right: 18px; color: #aaffaa; line-height: 1.9; }
+.save-box { border-top: 1px dashed #00ff41; margin-top: 16px; padding-top: 12px; }
+.save-box code { color: #facc15; }
+.save-status { color: #facc15; }
+
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.agent {
+  border: 1px solid #00ff41; border-radius: 12px; padding: 14px;
+  text-align: center; background: rgba(0, 255, 65, 0.05);
+}
+.agent .icon { font-size: 34px; }
+.agent h3 { margin: 8px 0 4px; font-size: 16px; }
+.agent p { margin: 0 0 8px; color: #aaffaa; font-size: 13px; }
+.status { font-size: 12px; padding: 3px 8px; border-radius: 12px; }
+.status.ready { background: #00ff41; color: #000; }
+.status.link { background: #facc15; color: #000; }
+.hint { color: #aaffaa; font-size: 13px; }
+
+.chat-panel { grid-column: 2; }
+.chat { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.msg {
+  border: 1px solid #00ff41; border-radius: 10px; padding: 10px 12px;
+  max-width: 85%; line-height: 1.7; background: rgba(0, 255, 65, 0.05);
+}
+.msg.manager { align-self: flex-end; background: rgba(0, 255, 65, 0.15); }
+.msg.agent { align-self: flex-start; }
+.distribution { border-top: 1px dashed #00ff41; padding-top: 12px; }
+.distribution ul { color: #aaffaa; line-height: 1.9; }
+#approve-btn {
+  background: #00ff41; color: #000; border: 0; border-radius: 8px;
+  padding: 10px 16px; font-family: inherit; font-weight: bold; cursor: pointer;
+}
+.approved { color: #00ff41; font-weight: bold; }
+
+.task-form { display: flex; gap: 8px; margin-top: 16px; }
+.task-form input {
+  flex: 1; background: #001a06; color: #00ff41;
+  border: 1px solid #00ff41; border-radius: 8px; padding: 10px;
+  font-family: inherit;
+}
+.task-form button, .task-form input::placeholder { font-family: inherit; }
+.task-form button {
+  background: #00ff41; color: #000; border: 0; border-radius: 8px;
+  padding: 10px 16px; font-weight: bold; cursor: pointer;
+}
+
+footer {
+  position: relative; z-index: 1; text-align: center; color: #aaffaa;
+  padding: 18px; font-size: 13px; border-top: 1px solid #00ff41;
+}
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .manager { grid-row: auto; }
+  .chat-panel { grid-column: 1; }
+  .logo strong { font-size: 20px; }
+}

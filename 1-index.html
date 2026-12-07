@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A5Ak Ali SEO — فريق الوكلاء</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-mark">&gt;_</span>
+      <div>
+        <strong>A5Ak Ali SEO</strong>
+        <small>فريق وكلاء · محادثة واحدة · المدير يوافق بالآخر</small>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">🔒 HTTPS · موقع مشفّر</span>
+      <span class="badge">👁️ خاص · Private</span>
+      <span class="badge" id="github-badge">🐙 GitHub: غير مربوط بعد</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- لوحة المدير -->
+    <section class="panel manager">
+      <h2>👑 لوحة المدير</h2>
+      <p>أنت المدير. أرسل المهمة مرة واحدة، الوكلاء يتناقشون ويختار كل واحد دوره حسب المهمة، وأنت توافق بالآخر.</p>
+      <ul class="rules">
+        <li>1 — اكتب المهمة في الأسفل</li>
+        <li>2 — كل وكيل يقترح دوره</li>
+        <li>3 — اضغط «موافقة المدير» لبدء التنفيذ</li>
+      </ul>
+      <div class="save-box">
+        <strong>💾 الحفظ</strong>
+        <p>الحفظ عبر GitHub — مستودع خاص Private.<br>
+        نسخة احتياطية على جوالك: راجع ملف <code>BACKUP.md</code>.</p>
+        <p class="save-status" id="save-status">الحالة: نموذج تجريبي — لم يُحفظ شيء بعد.</p>
+      </div>
+    </section>
+
+    <!-- الوكلاء -->
+    <section class="panel agents-panel">
+      <h2>🤖 الوكلاء — 5</h2>
+      <div class="agents" id="agents-list">
+        <article class="agent" data-agent="muse-1">
+          <span class="icon">⌨️</span>
+          <h3>Muse 1</h3><p>برمجة</p>
+          <span class="status ready">جاهز</span>
+        </article>
+        <article class="agent" data-agent="muse-2">
+          <span class="icon">🔍</span>
+          <h3>Muse 2</h3><p>مراجعة</p>
+          <span class="status ready">جاهز</span>
+        </article>
+        <article class="agent" data-agent="deepseek">
+          <span class="icon">🧠</span>
+          <h3>DeepSeek</h3><p>تحليل</p>
+          <span class="status link">يحتاج ربط</span>
+        </article>
+        <article class="agent" data-agent="chatgpt">
+          <span class="icon">💬</span>
+          <h3>ChatGPT</h3><p>محتوى</p>
+          <span class="status link">يحتاج VPN + ربط</span>
+        </article>
+        <article class="agent" data-agent="instinct">
+          <span class="icon">📡</span>
+          <h3>@instinct</h3><p>إدارة مواقع ومهام</p>
+          <span class="status link">يحتاج ربط</span>
+        </article>
+      </div>
+      <p class="hint">الأدوار النهائية تُحدَّد حسب المهمة، باتفاق الوكلاء بينهم.</p>
+    </section>
+
+    <!-- المحادثة المشتركة -->
+    <section class="panel chat-panel">
+      <h2>💬 المحادثة المشتركة — عرض تجريبي</h2>
+      <div class="chat" id="chat">
+        <div class="msg manager"><strong>المدير:</strong> بدنا نعمل صفحة هبوط لمشروعنا، مع تحسين SEO.</div>
+        <div class="msg agent"><strong>Muse 1:</strong> أنا آخذ البرمجة — الصفحة والهيكل.</div>
+        <div class="msg agent"><strong>DeepSeek:</strong> أنا آخذ التحليل — الكلمات والمنافسين.</div>
+        <div class="msg agent"><strong>ChatGPT:</strong> أنا آخذ المحتوى — العناوين والنص.</div>
+        <div class="msg agent"><strong>Muse 2:</strong> أنا أراجع الكود والمحتوى قبل النشر.</div>
+        <div class="msg agent"><strong>@instinct:</strong> وأنا أدير الموقع وأنشر الصفحة بعد الموافقة.</div>
+        <div class="msg manager"><strong>المدير:</strong> موافق — بلّشوا. ✅</div>
+      </div>
+
+      <div class="distribution" id="distribution" hidden>
+        <h3>📋 توزيع المهمة</h3>
+        <ul id="distribution-list"></ul>
+        <button id="approve-btn" type="button">✅ موافقة المدير — ابدأ التنفيذ</button>
+        <p class="approved" id="approved-msg" hidden>تمت الموافقة. الوكلاء بدأوا التنفيذ (عرض تجريبي).</p>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <input id="task-input" type="text" placeholder="اكتب المهمة هنا… مثال: جهّز مقال SEO عن التداول" required>
+        <button type="submit">إرسال المهمة ➤</button>
+      </form>
+      <p class="hint">هذا نموذج واجهة فقط — لا يرسل أي بيانات، ولا يتصل بأي وكيل حقيقي قبل الربط.</p>
+    </section>
+  </main>
+
+  <footer> A5Ak Ali SEO · موقع مشفّر أولاً، ثم تطبيق · الحفظ: GitHub خاص + نسخة على الجوال </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
