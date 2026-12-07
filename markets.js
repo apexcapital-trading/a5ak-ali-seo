@@ -180,7 +180,9 @@
         isTransparent: true
       });
 
-    if (window.ICT) window.ICT.boot();
+    function bootICT(){ if (window.ICT) window.ICT.boot(); }
+    bootICT();
+    if (!window.ICT) { var tries = 0; var iv = setInterval(function(){ tries++; if (window.ICT) { window.ICT.boot(); clearInterval(iv); } else if (tries > 40) clearInterval(iv); }, 250); }
   }
 
   /* Install prompt (PWA) */
